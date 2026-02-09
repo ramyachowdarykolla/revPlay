@@ -1,0 +1,7 @@
+2026-02-09 23:40:41 [main] INFO  com.revplay.service.ArtistService - Displaying artist profile for userId=109
+2026-02-10 00:08:34 [main] INFO  com.revplay.service.UserService - Attempting login for email: art@gmail.com
+2026-02-10 00:08:35 [main] INFO  com.revplay.service.UserService - Login successful for user: s
+2026-02-10 00:08:35 [main] INFO  com.revplay.service.UserService - Handling artist-related actions for user: s
+2026-02-10 00:08:43 [main] INFO  com.revplay.service.SongService - Artist [109] uploading a song
+2026-02-10 00:09:31 [main] INFO  com.revplay.service.SongService - Artist [109] uploaded song [taylor swift] successfully: true
+2026-02-10 00:09:42 [main] INFO  com.revplay.service.SongService - Artist [109] viewing own songs & stats

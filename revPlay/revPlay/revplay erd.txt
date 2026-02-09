@@ -1,0 +1,138 @@
+RevPlay ERD (Entity-Relationship Diagram)
+Entities and Keys
+
+Users
+
+PK: user_id
+
+Attributes: username, email, password, created_at
+
+Artists
+
+PK: artist_id
+
+Attributes: artist_name, email, password, bio, genre, social_links, created_at
+
+Genres
+
+PK: genre_id
+
+Attributes: genre_name
+
+Albums
+
+PK: album_id
+
+FK: artist_id → artists.artist_id
+
+Attributes: album_name, release_date
+
+Songs
+
+PK: song_id
+
+FKs:
+
+artist_id → artists.artist_id
+
+album_id → albums.album_id
+
+genre_id → genres.genre_id
+
+Attributes: title, duration, release_date
+
+Podcasts
+
+PK: podcast_id
+
+FK: genre_id → genres.genre_id
+
+Attributes: title, host_name, duration
+
+Favorites
+
+PK: (user_id, song_id)
+
+FKs:
+
+user_id → users.user_id
+
+song_id → songs.song_id
+
+Attributes: added_at
+
+Playlists
+
+PK: playlist_id
+
+FK: user_id → users.user_id
+
+Attributes: playlist_name, description, is_public, created_at
+
+Playlist_Songs
+
+PK: (playlist_id, song_id)
+
+FKs:
+
+playlist_id → playlists.playlist_id
+
+song_id → songs.song_id
+
+Attributes: added_at
+
+Listening_History
+
+PK: history_id
+
+FKs:
+
+user_id → users.user_id
+
+song_id → songs.song_id
+
+Attributes: played_at
+
+Recently_Played
+
+PK: (user_id, song_id)
+
+FKs:
+
+user_id → users.user_id
+
+song_id → songs.song_id
+
+Attributes: last_played
+
+Song_Plays
+
+PK: song_id
+
+FK: song_id → songs.song_id
+
+Attributes: play_count
+
+Relationships Overview
+
+Users ↔ Playlists → 1:N (One user can create many playlists)
+
+Playlists ↔ Songs → M:N (through playlist_songs)
+
+Users ↔ Songs (Favorites) → M:N (through favorites)
+
+Artists ↔ Albums → 1:N
+
+Artists ↔ Songs → 1:N
+
+Albums ↔ Songs → 1:N
+
+Genres ↔ Songs → 1:N
+
+Genres ↔ Podcasts → 1:N
+
+Users ↔ Listening_History → 1:N
+
+Users ↔ Recently_Played → 1:N
+
+Songs ↔ Song_Plays → 1:1
